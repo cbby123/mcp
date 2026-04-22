@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP 天气查询服务</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #42a5f5, #478edf, #5c6bc0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 40px 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            flex: 1;
+            padding: 14px 18px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+        }
+
+        button {
+            padding: 14px 22px;
+            border: none;
+            border-radius: 12px;
+            background: #2563eb;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: left;
+            line-height: 1.7;
+            min-height: 100px;
+        }
+
+        .result:empty::after {
+            content: "查询结果将显示在这里";
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🌤 MCP 天气查询</h1>
+        <p class="subtitle">基于 Model Context Protocol 实现</p>
+
+        <div class="input-group">
+            <input id="city" placeholder="输入城市名称（如：北京）">
+            <button onclick="getWeather()">查询天气</button>
+        </div>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        async function getWeather() {
+            const city = document.getElementById("city").value.trim();
+            if (!city) {
+                alert("请输入城市名称");
+                return;
+            }
+
+            const res = await fetch("http://127.0.0.1:8000/weather?city=" + encodeURIComponent(city));
+            const data = await res.json();
+
+            document.getElementById("result").innerText =
+                `城市：${data.city}\n` +
+                `天气：${data.weather}\n` +
+                `温度：${data.temperature}\n` +
+                `湿度：${data.humidity}`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# MCP 服务配置
+HOST = "127.0.0.1"
+PORT = 6789
+MCP_VERSION = "1.0.0"
